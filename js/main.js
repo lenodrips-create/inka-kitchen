@@ -2,56 +2,57 @@
 (function () {
   'use strict';
 
+  // Descriptions and prices from the Inka Kitchen Toast online ordering menu.
   var MENU = {
-    mains: { label: 'Main dishes', note: 'Most plates come with rice and a side.', items: [
-      ['Lomo Saltado', 'Steak stir-fried with onions and tomatoes over fries, with rice', 'Choose protein'],
-      ['Arroz Chaufa', 'Peruvian fried rice with egg, onions and peppers', 'Choose protein'],
-      ['Ají de Gallina', 'Pulled chicken in a creamy yellow-pepper sauce, with rice', '$15'],
-      ['Lomo a lo Pobre', 'Steak, onions and tomatoes over fries with a fried egg and plantains', '$20'],
-      ['Bistec a lo Pobre', 'Steak with plantains, fries, rice and a fried egg', '$16'],
-      ['Tacu Tacu Saltado', 'Rice-and-bean pancake topped with lomo saltado', '$19'],
-      ['Arroz con Mariscos', 'Seafood rice with shrimp, squid, mussels and clams', '$20'],
-      ['Tallarín Verde', 'Spaghetti in a spinach, basil and cheese sauce', 'Choose protein'],
-      ['Churrasco Asada', 'Grilled skirt steak with salad and two sides', '$15'],
-      ['Tilapia Frita', 'Whole fried tilapia with fried plantains and salad', '$18']
+    mains: { label: 'Main dishes', items: [
+      ['Saltado', 'Your choice of protein sautéed with onions, tomatoes, and french fries. Served with white rice', 'Choose protein'],
+      ['Arroz Chaufa', 'The Peruvian version of fried rice sautéed with soy sauce, scrambled eggs, spring onions, and red peppers', 'Choose protein'],
+      ['Ají de Gallina', 'Pulled chicken simmered in a creamy yellow sauce made from Peruvian yellow peppers. Served with white rice', '$15'],
+      ['Lomo a lo Pobre', 'Tender steak sautéed with onions and tomatoes. Served over fries, topped with fried egg, with a side of white rice and sweet plantains', '$20'],
+      ['Bistec a lo Pobre', 'Steak on the grill served with plantains, french fries, white rice, topped with a fried egg', '$16'],
+      ['Tacu Tacu Saltado', 'Fried rice and bean pancake served with lomo saltado (tender steak sautéed with onions, tomatoes, and cilantro)', '$19'],
+      ['Arroz con Mariscos', 'Seafood rice, shrimp, squid, mussels, and clams, seasoned with Peruvian peppers, and red cooking wine', '$20'],
+      ['Tallarín Verde', 'Spaghetti topped with sauce made of fresh spinach, basil, and cheese', 'Choose protein'],
+      ['Churrasco Asadas', 'Grilled skirt steak served with our house salad and choice of two sides', '$15'],
+      ['Tilapia Frita', 'Fried whole tilapia served with fried green plantains and a house salad', '$18']
     ]},
-    mofongo: { label: 'Mofongos', note: 'Mashed fried green plantains, Dominican style.', items: [
-      ['Mofongo Pollo a la Brasa', 'With rotisserie chicken', '$12'],
-      ['Mofongo Churrasco', 'With grilled skirt steak', '$16'],
-      ['Mofongo Camarones Guisados', 'With stewed shrimp', '$16'],
-      ['Mofongo Chuletas', 'With pork chops', '$16'],
-      ['Mofongo El Domi', 'Fried eggs, salami, longaniza and fried cheese', '$15'],
-      ['Mofongo Lomo Saltado', 'With Peruvian sautéed steak', '$17'],
-      ['Mofongo Tilapia con Camarones', 'Fried tilapia with stewed shrimp', '$19'],
-      ['Mofongo Pollo Frito', 'With fried chicken', '$12']
+    mofongo: { label: 'Mofongos', items: [
+      ['Mofongo Pollo a la Parrilla', 'Grilled Chicken Breast', '$12'],
+      ['Mofongo Churrasco Asadas', 'Grilled Skirt Steak', '$16'],
+      ['Mofongo Camarones Guisados', 'Stewed Shrimp', '$16'],
+      ['Mofongo Chuletas', 'Pork Chops', '$16'],
+      ['Mofongo El Domi', 'Fried eggs, salami, longaniza, and fried cheese', '$15'],
+      ['Mofongo Pernil', 'Pulled Pork', '$15'],
+      ['Mofongo Tilapia con Camarones', 'Whole fried tilapia topped with stewed shrimp', '$19'],
+      ['Mofongo Pollo Frito', 'Fried Chicken', '$12']
     ]},
-    starters: { label: 'Appetizers', note: 'Start with ceviche. Trust us.', items: [
-      ['Ceviche de Pescado', 'Lime-marinated fish with fried yuca and Peruvian corn', '$16'],
-      ['Ceviche Mixto', 'Fish and shrimp ceviche with the same sides', '$17'],
-      ['Papa a la Huancaína', 'Potatoes in a spicy white-cheese sauce with egg and olives', '$11'],
-      ['Papa Rellena', 'Fried potato stuffed with beef, olives, raisins and egg', '$6'],
-      ['Canoas', 'Sweet plantains filled with ground beef, mozzarella and sour cream', '$12'],
-      ['Chicharrones de Calamari', 'Fried calamari with yuca and salsa criolla', '$15'],
-      ['Yuca Frita con Chicharrones', 'Fried yuca with crispy fried pork', '$10'],
-      ['Wings', 'House, sweet BBQ, garlic parmesan or mango habanero', 'from $15']
+    starters: { label: 'Appetizers', items: [
+      ['Ceviche de Pescado', 'Fresh fish marinated in fresh lime juice mixed with special spices. Served with fried yucca and Peruvian corn', '$16'],
+      ['Ceviche Mixto', 'Fresh fish and shrimp marinated in fresh lime juice, mixed with special spices. Served with fried yucca and Peruvian corn', '$17'],
+      ['Papa a la Huancaína', 'Thick slices of steamed potatoes topped with huancaina sauce made with white and feta cheese and Peruvian peppers, garnished with eggs and black olives', '$11'],
+      ['Papa Rellena', 'Mashed potato dough stuffed with diced beef, olives, raisins, and cooked eggs, then deep fried until perfectly golden. Served with salsa criolla', '$6'],
+      ['Canoas', '2 Whole fried sweet plantains filled with ground beef, mozzarella cheese, sour cream, green and red onions', '$12'],
+      ['Chicharrones de Calamari', 'Fried calamari served with fried yucca and salsa criolla (Peruvian onion salad)', '$15'],
+      ['Yuca Frita con Chicharrones', 'Fried yucca mixed with fried pork', '$10'],
+      ['Wings', 'Your choice of House Sauce (marinated with Peruvian red peppers), Sweet BBQ, Garlic Parmesan, or Mango Habanero', 'from $15']
     ]},
-    sandwiches: { label: 'Sandwiches', note: 'Most come with fries or fried sweet potatoes.', items: [
-      ['Lomo Saltado Sandwich', 'Steak sautéed with onions and tomatoes', '$15'],
-      ['Cubano', 'Pulled pork, ham, Swiss, pickles and mustard, with fries', '$15'],
-      ['El Perucho', 'Grilled chicken, salsa criolla and fried sweet potatoes', '$12'],
-      ['Sandwich de Chicharrón', 'Fried pork with salsa criolla and sweet potatoes', '$12'],
-      ['Hamburger a lo Pobre', 'Beef burger with sweet plantains and a fried egg', '$13'],
-      ['Pollo Saltado Sandwich', 'Chicken sautéed with onions and tomatoes', '$13']
+    sandwiches: { label: 'Sandwiches', items: [
+      ['Lomo Saltado Sandwich', 'Tender steak sautéed with onions, tomatoes, and lettuce', '$15'],
+      ['Cubano', 'Pulled pork, swiss cheese, ham, pickles, and mustard. Served with french fries', '$15'],
+      ['El Perucho', 'Grilled chicken sandwich topped with salsa criolla and fried sweet potatoes', '$12'],
+      ['Sandwich de Chicharrón', 'Fresh pork topped with salsa criolla, lettuce, and fried sweet potatoes', '$12'],
+      ['Hamburger a lo Pobre', '100% beef burger topped with sweet plantains, fried egg, lettuce, tomatoes, and mayo-ketchup', '$13'],
+      ['Pollo Saltado Sandwich', 'Tender chicken sautéed with onions, tomatoes, and lettuce', '$13']
     ]},
-    drinks: { label: 'Drinks & dessert', note: 'Chicha morada is the one to try.', items: [
-      ['Chicha Morada', 'Purple corn drink with fruit, clove and cinnamon', '$3'],
-      ['Inca Kola', 'The golden Peruvian soda, 12 oz', '$2'],
+    drinks: { label: 'Drinks & dessert', items: [
+      ['Chicha Morada', 'Made from Peruvian purple corn, fruit juice, cloves, and cinnamon', '$3'],
+      ['Inca Kola', '12oz', '$2'],
       ['Chinola', 'Passion fruit juice', '$3'],
-      ['Morir Soñando', 'Milk, vanilla and lime over ice', '$5'],
-      ['Horchata', 'Sweet rice and cinnamon', '$3'],
-      ['Tamarindo', 'Tamarind agua fresca', '$3'],
-      ['Flan', 'Crème caramel with soft caramel', '$6.50'],
-      ['Choco Flan', 'Chocolate cake topped with flan', '$7']
+      ['Morir Soñando', 'Milk, sugar, vanilla, splash of fresh lime juice. Served over ice', '$5'],
+      ['Tamarindo', 'Tamarind', '$3'],
+      ['Tres Leches Cake', 'Delicious cake made with three different milks', '$8'],
+      ['Flan', 'Crème caramel cake with a layer of soft caramel on top', '$6.50'],
+      ['Choco Flan', 'Chocolate cake topped with flan (crème caramel cake)', '$7']
     ]}
   };
 
