@@ -166,11 +166,14 @@ section[id] { scroll-margin-top: 90px; }
 .testimonial-source { font-size: 13px; color: var(--muted-2); }
 
 /* VISIT */
-.visit { padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px 80px; }
-.visit-info { flex: 1 1 360px; min-width: 0; }
+.visit { padding-top: 96px; padding-bottom: 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; align-items: stretch; }
+.visit-info { grid-column: 1 / -1; min-width: 0; }
 .visit-info address { font-style: normal; margin-top: 24px; font-size: 20px; line-height: 1.45; }
 .visit-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.visit-hours { flex: 1 1 420px; min-width: 0; }
+.visit-hours { min-width: 0; }
+.visit-map { min-width: 0; min-height: 380px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--menu-bg); }
+.visit-map iframe { display: block; width: 100%; height: 100%; min-height: 380px; border: 0; }
+@media (max-width: 860px) { .visit { grid-template-columns: 1fr; } .visit-map, .visit-map iframe { min-height: 320px; } }
 .hours-table { width: 100%; border-collapse: collapse; font-size: 18px; }
 .hours-table th { text-align: left; font-weight: 500; padding: 13px 12px; border-bottom: 1px solid var(--line); }
 .hours-table td { text-align: right; padding: 13px 12px; border-bottom: 1px solid var(--line); }
