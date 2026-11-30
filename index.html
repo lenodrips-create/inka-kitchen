@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inka Kitchen — Peruvian &amp; Latin Kitchen, Chambersburg PA</title>
+  <meta name="description" content="Peruvian rotisserie chicken, ceviche, lomo saltado and Dominican mofongo at Inka Kitchen, 811 Wayne Ave, Chambersburg, PA.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400;1,9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#top" class="brand">
+        <img src="assets/img/logo.png" alt="Inka Kitchen" width="64" height="64">
+        <span class="wordmark">INKA <span class="accent">KITCHEN</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#pollo">Pollo a la Brasa</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Hours &amp; Location</a>
+        <a href="https://www.toasttab.com/local/order/inka-kitchen-1228-lincoln-way-e" target="_blank" rel="noopener" class="btn">Order pickup</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <img class="hero-img" src="assets/img/hero.jpg" alt="A table spread of grilled steak with a fried egg, fried yuca, sweet plantains, rice, beans, salad and fresh fruit juices">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-inner container">
+      <div class="hero-text">
+        <p class="hero-kicker">CHAMBERSBURG, PA</p>
+        <h1>Inka Kitchen</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS STRIP -->
+  <div class="status-strip">
+    <div class="container status-inner">
+      <span class="status-line" id="status-line">&nbsp;</span>
+      <span>811 Wayne Ave, Chambersburg, PA 17201</span>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Inka+Kitchen+811+Wayne+Ave+Chambersburg+PA" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </div>
+
+  <!-- POLLO -->
+  <section id="pollo" class="pollo container">
+    <div class="pollo-intro">
+      <p class="eyebrow">THE HOUSE SPECIALTY</p>
+      <h2 class="h-serif">Pollo a la brasa</h2>
+      <p class="muted">Peruvian-style rotisserie chicken, served with your choice of sides: rice, black or pinto beans, fried yuca, tostones, sweet plantains, fries, arroz chaufa or salad.</p>
+      <p class="muted">Add the green sauce. Then add more green sauce.</p>
+    </div>
+    <div class="pollo-list">
+      <ul class="chicken-list" id="chicken-list"></ul>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu">
+    <div class="container menu-inner">
+      <div class="menu-head">
+        <h2 class="h-display">The menu</h2>
+        <p class="muted">Peruvian classics, Dominican mofongo and a few Mexican favorites. Prices are for pickup and can change.</p>
+      </div>
+      <div role="tablist" aria-label="Menu sections" class="tabs" id="menu-tabs"></div>
+      <p class="menu-note" id="menu-note"></p>
+      <div role="tabpanel" class="menu-grid" id="menu-items"></div>
+      <div class="menu-cta">
+        <a href="https://www.toasttab.com/local/order/inka-kitchen-1228-lincoln-way-e" target="_blank" rel="noopener" class="btn btn-lg">See the full menu &amp; order</a>
+        <span class="small muted">Kids menu, sides, sauces and add-ons are on the online ordering page.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="reviews">
+    <div class="container reviews-head">
+      <p class="eyebrow">WHAT PEOPLE SAY</p>
+      <h2 class="h-serif">Reviews</h2>
+      <p class="muted" id="review-stats"></p>
+    </div>
+    <!-- Testimonial marquee (vanilla port of components/ui/testimonial-marquee.tsx) -->
+    <div class="testimonial-marquee" id="testimonial-marquee" data-variant="dual" data-speed="40"></div>
+    <div class="container reviews-cta">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Inka+Kitchen+811+Wayne+Ave+Chambersburg+PA" target="_blank" rel="noopener" class="btn">Read &amp; write reviews on Google</a>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit" class="visit container">
+    <div class="visit-info">
+      <h2 class="h-serif">Come hungry</h2>
+      <address>811 Wayne Ave<br>Chambersburg, PA 17201</address>
+      <div class="visit-actions">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Inka+Kitchen+811+Wayne+Ave+Chambersburg+PA" target="_blank" rel="noopener" class="btn btn-lg">Get directions</a>
+        <a href="https://www.facebook.com/inkakitchenchambersburg/" target="_blank" rel="noopener" class="btn-outline">Facebook</a>
+      </div>
+    </div>
+    <div class="visit-hours">
+      <h3 class="h-display-sm">Hours</h3>
+      <table class="hours-table">
+        <tbody id="hours-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/img/logo.png" alt="Inka Kitchen logo" width="88" height="88">
+          <div class="wordmark wordmark-lg">INKA <span class="accent">KITCHEN</span></div>
+        </div>
+        <p>Peruvian &amp; Latin food in Chambersburg, Pennsylvania.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title">Visit</div>
+        <div>811 Wayne Ave<br>Chambersburg, PA 17201</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title">Hours</div>
+        <div>Tue–Thu 11am–8pm<br>Fri–Sat 11am–9pm<br>Sun 11am–5pm · Mon closed</div>
+      </div>
+      <div class="footer-col footer-links">
+        <div class="footer-title">Links</div>
+        <a href="https://www.toasttab.com/local/order/inka-kitchen-1228-lincoln-way-e" target="_blank" rel="noopener">Order online</a>
+        <a href="https://www.facebook.com/inkakitchenchambersburg/" target="_blank" rel="noopener">Facebook</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+    </div>
+    <div class="container footer-legal">© <span id="year"></span> Inka Kitchen LLC</div>
+  </footer>
+</div>
+
+<script src="js/reviews.js"></script>
+<script src="js/testimonial-marquee.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
