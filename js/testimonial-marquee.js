@@ -55,7 +55,7 @@
     nm.className = 'testimonial-name';
     nm.textContent = item.name;
     meta.appendChild(nm);
-    var sub = item.source || item.role || (item.username ? '@' + item.username : '');
+    var sub = item.role || (item.username ? '@' + item.username : '');
     if (sub) {
       var s = document.createElement(item.profileLink ? 'a' : 'div');
       s.className = 'testimonial-source';

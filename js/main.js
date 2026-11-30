@@ -88,7 +88,6 @@
       var left = el('div');
       left.style.minWidth = '0';
       left.appendChild(el('div', 'chicken-name', c.name));
-      left.appendChild(el('div', 'chicken-desc', c.desc));
       li.appendChild(left);
       li.appendChild(el('div', 'chicken-price', c.price));
       list.appendChild(li);
@@ -122,9 +121,7 @@
 
   function renderItems() {
     var grid = document.getElementById('menu-items');
-    var note = document.getElementById('menu-note');
     if (!grid) return;
-    note.textContent = MENU[current].note;
     grid.innerHTML = '';
     MENU[current].items.forEach(function (m) {
       var item = el('div', 'menu-item');
@@ -185,8 +182,6 @@
   function renderReviews() {
     var data = window.INKA_REVIEWS;
     if (!data) return;
-    var stats = document.getElementById('review-stats');
-    if (stats && data.summary) stats.textContent = data.summary;
     var root = document.getElementById('testimonial-marquee');
     if (root && window.TestimonialMarquee) {
       window.TestimonialMarquee.mount(root, data.items, {
