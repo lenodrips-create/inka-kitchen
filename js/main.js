@@ -191,9 +191,8 @@
     }
   }
 
-  renderChicken();
-  select(current, false);
-  renderHours();
-  renderReviews();
+  [renderChicken, function () { select(current, false); }, renderHours, renderReviews].forEach(function (fn) {
+    try { fn(); } catch (e) { console.error(e); }
+  });
   setInterval(renderHours, 60 * 1000);
 })();
